@@ -37,7 +37,7 @@
 | `DMM` | DMM | imported | [services/DMM.list](../services/DMM.list) | 6 |
 | `Dcard` | Dcard | imported | [services/Dcard.list](../services/Dcard.list) | 1 |
 | `DirecTV` | DirecTV | imported | [services/DirecTV.list](../services/DirecTV.list) | 2 |
-| `DiscoveryPlus` | Discovery+ (US/EU) | imported | [services/DiscoveryPlus.list](../services/DiscoveryPlus.list) | 7 |
+| `DiscoveryPlus` | Discovery+ (US/EU) | imported | [services/DiscoveryPlus.list](../services/DiscoveryPlus.list) | 5 |
 | `Disney` | Disney | imported | [services/Disney.list](../services/Disney.list) | 12 |
 | `Docplay` | Docplay | imported | [services/Docplay.list](../services/Docplay.list) | 5 |
 | `ESPN` | ESPN+ | imported | [services/ESPN.list](../services/ESPN.list) | 10 |
@@ -79,7 +79,7 @@
 | `MusicJP` | music.jp | imported | [services/MusicJP.list](../services/MusicJP.list) | 2 |
 | `MyTVSuper` | MyTVSuper | imported | [services/MyTVSuper.list](../services/MyTVSuper.list) | 4 |
 | `MyVideo` | MyVideo | imported | [services/MyVideo.list](../services/MyVideo.list) | 2 |
-| `NBA` | NBA TV | imported | [services/NBA.list](../services/NBA.list) | 12 |
+| `NBA` | NBA TV | imported | [services/NBA.list](../services/NBA.list) | 11 |
 | `NBC` | NBC TV | imported | [services/NBC.list](../services/NBC.list) | 2 |
 | `NFL` | NFL+ | imported | [services/NFL.list](../services/NFL.list) | 1 |
 | `Netflix` | Netflix | imported | [services/Netflix.list](../services/Netflix.list) | 7 |

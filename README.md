@@ -15,7 +15,7 @@
 | [`warp-youtube/`](warp-youtube/) | 独立的 YouTube 视频域名清单，由面板的「YouTube 后台播放兼容」账户设置控制 |
 | [`catalog.json`](catalog.json) | 服务 ID、清单路径、状态和组合关系 |
 
-服务目录共收录 787 个唯一域名模式。规则校验覆盖文件格式和匹配范围，实际可用性取决于出口、账号及服务的地区政策
+服务目录共收录 784 个唯一域名模式。规则校验覆盖文件格式和匹配范围，实际可用性取决于出口、账号及服务的地区政策
 
 ## 规则格式
 
@@ -53,4 +53,4 @@ python3 scripts/check.py
 python3 -m unittest discover -s tests -v
 ```
 
-校验会检查非法域名、重复匹配、跨服务后缀重叠和生成文件是否同步。允许的跨服务覆盖记录在 [`policy/overlaps.json`](policy/overlaps.json)，提交前也应同步更新相关目录说明
+校验会检查非法域名、重复匹配、同服务内被父域覆盖的规则、跨服务后缀重叠和生成文件是否同步。允许的跨服务覆盖记录在 [`policy/overlaps.json`](policy/overlaps.json)，提交前也应同步更新相关目录说明

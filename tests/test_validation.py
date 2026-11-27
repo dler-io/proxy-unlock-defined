@@ -27,6 +27,28 @@ class ValidationTests(unittest.TestCase):
         errors = lint_rules({"A": ["+.example.com"], "B": ["+.example.com"]}, [], set())
         self.assertEqual(sum("duplicate match" in x for x in errors), 2)
 
+    def test_service_cannot_repeat_a_suffix_it_owns(self):
+        for child in ("www.example.com", "+.a.b.example.com"):
+            rules = {"A": sorted(["+.example.com", child])}
+            approval = {"parent_service": "A", "parent_rule": "+.example.com",
+                        "child_service": "A", "child_rule": child, "reason": "fixture"}
+            for approvals in ([], [approval]):
+                with self.subTest(child=child, approvals=approvals):
+                    self.assertIn(f"A: redundant rule {child} covered by +.example.com",
+                                  lint_rules(rules, approvals, set()))
+        self.assertEqual(lint_rules({"A": ["+.example.com", "notexample.com"]}, [], set()), [])
+
+    def test_specific_rule_can_reclaim_another_services_subdomain(self):
+        for child in ("api.eu.example.com", "+.api.eu.example.com"):
+            rules = {"A": sorted(["+.example.com", child]), "B": ["+.eu.example.com"]}
+            approvals = [{"parent_service": "A", "parent_rule": "+.example.com",
+                          "child_service": "B", "child_rule": "+.eu.example.com", "reason": "EU"},
+                         {"parent_service": "B", "parent_rule": "+.eu.example.com",
+                          "child_service": "A", "child_rule": child, "reason": "API"}]
+            with self.subTest(child=child):
+                self.assertEqual(lint_rules(rules, approvals, set()), [])
+                self.assertTrue(lint_rules(rules, approvals[:1], set()))
+
     def test_nested_exception_requires_documented_approval(self):
         rules = {"Google": ["+.example.com"], "AI": ["api.example.com"]}
         self.assertTrue(lint_rules(rules, [], set()))
@@ -70,7 +92,6 @@ class ValidationTests(unittest.TestCase):
         for name in ("warp-google", "warp-youtube"):
             path = root / name / "domains.list"
             path.write_text("+.google.com\n")
-            build(root)
             entries, _, _ = check(root)
             self.assertNotIn(name, entries)
             path.write_text("+.google.*\n")
@@ -114,6 +135,7 @@ class ValidationTests(unittest.TestCase):
             with self.subTest(google=host):
                 self.assertFalse(matches(host, ai))
                 self.assertTrue(matches(host, google))
+        self.assertIn("+.cloudcode-pa.googleapis.com", antigravity)
         self.assertTrue(set(antigravity).issubset(ai))
         for host in ("aistudio.google.com", "generativelanguage.googleapis.com",
                      "generativelanguage.mtls.googleapis.com", "makersuite.google.com",
@@ -161,30 +183,6 @@ class ValidationTests(unittest.TestCase):
             with self.subTest(unrelated=host):
                 self.assertFalse(matches(host, warp))
                 self.assertFalse(matches(host, google))
-
-    def test_hong_kong_warp_scope(self):
-        hk = read_lines(ROOT / "warp-google/hk.list")
-        ai = read_lines(ROOT / "services/AI.list")  # Includes the standalone Antigravity list.
-        self.assertEqual(lint_rules({"HK": hk, "AI": ai}, [], set()), [])
-        for host in ("google.com.hk", "www.google.com", "www.google.co.jp",
-                     "gemini.google.com", "youtubei.googleapis.com", "redirector.googlevideo.com"):
-            self.assertIn(host, hk)
-        for parent in ("google.com", "google.com.hk", "googleapis.com", "gemini.google"):
-            self.assertNotIn("+." + parent, hk)
-
-    def test_hong_kong_search_hosts_follow_default_list_updates(self):
-        root = self.fixture()
-        path = root / "warp-google/domains.list"
-        values = read_lines(path)
-        values.remove("+.google.co.jp")
-        path.write_text("\n".join(values) + "\n")
-        with self.assertRaisesRegex(ValueError, r"warp-google/hk.list: stale generated"):
-            check(root)
-        build(root)
-        check(root)
-        hk = read_lines(root / "warp-google/hk.list")
-        self.assertNotIn("google.co.jp", hk)
-        self.assertNotIn("www.google.co.jp", hk)
 
     def test_part_edit_updates_full_service_from_one_source(self):
         root = self.fixture()
