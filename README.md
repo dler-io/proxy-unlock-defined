@@ -11,7 +11,7 @@
 | [`services/`](services/) | 111 份常规服务清单，包含按服务合并的完整清单 |
 | [`parts/`](parts/) · [`subsets/`](subsets/) | 可独立使用的源子清单，以及从源子清单生成的组合 |
 | [`review/`](review/) · [`legacy/`](legacy/) | 2 份共享或待核查合集、2 份停运服务的存档，按需显式启用 |
-| [`warp-google/`](warp-google/) | 独立维护的 Google 搜索、YouTube 和 Gemini 清单，可单独接入 |
+| [`warp-google/`](warp-google/) | 独立维护的 Google 搜索、YouTube、Gemini 和 Google Health 移动接口清单，可单独接入 |
 | [`warp-youtube/`](warp-youtube/) | 独立的 YouTube 视频域名清单，由面板的「YouTube 后台播放兼容」账户设置控制 |
 | [`catalog.json`](catalog.json) | 服务 ID、清单路径、状态和组合关系 |
 

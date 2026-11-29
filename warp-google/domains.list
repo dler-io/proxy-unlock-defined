@@ -1,4 +1,4 @@
-# warp-google: Google Search, YouTube and Gemini routing
+# warp-google: Google Search, YouTube, Gemini and Google Health routing
 # Google search domains: https://www.google.com/supported_domains
 # Search domain snapshot: 2026-10-28; aliases and Gemini dependencies: see README.md
 +.gemini.app.google
@@ -210,8 +210,23 @@
 +.youtubekids.com
 +.yt.be
 ai.google.dev
+android-api.fitbit.com
+android-cdn-api.fitbit.com
+android-cdn-client.fitbit.com
+android-cdn-softclient.fitbit.com
+android-client.fitbit.com
+android-softclient.fitbit.com
 auth.cloud.google
+iphone-api.fitbit.com
+iphone-cdn-api.fitbit.com
+iphone-cdn-client.fitbit.com
+iphone-cdn-softclient.fitbit.com
+iphone-client.fitbit.com
+iphone-softapi.fitbit.com
+iphone-softclient.fitbit.com
+labs.google
 notebooklm.cloud.google
 payments.cloud.google
 redirector.googlevideo.com
 vertexaisearch.cloud.google
+web-api.fitbit.com

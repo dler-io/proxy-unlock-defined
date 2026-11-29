@@ -156,9 +156,15 @@ class ValidationTests(unittest.TestCase):
         self.assertFalse(matches("antigravity.google", google))
         self.assertTrue(matches("antigravity.google", ai))
         for host in ("redirector.googlevideo.com", "www.youtube.com", "www.google.co.jp",
-                     "auth.cloud.google", "preview.scf.usercontent.goog"):
+                     "auth.cloud.google", "preview.scf.usercontent.goog",
+                     "android-cdn-api.fitbit.com", "iphone-api.fitbit.com", "web-api.fitbit.com",
+                     "fitbit-pa.googleapis.com", "health.googleapis.com", "fitbit.google.com"):
             with self.subTest(warp=host):
                 self.assertTrue(matches(host, warp))
+        for host in ("fitbit.com", "community.fitbit.com", "sub.iphone-api.fitbit.com",
+                     "health.google", "www.fitbit.com"):
+            with self.subTest(outside_health_api=host):
+                self.assertFalse(matches(host, warp))
         for host in ("googlevideo.com", "rr1---sn-example.googlevideo.com",
                      "a.b.googlevideo.com", "notgooglevideo.com", "googlevideo.com.example.com"):
             with self.subTest(video=host):
