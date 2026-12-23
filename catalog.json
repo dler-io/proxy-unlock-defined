@@ -462,6 +462,12 @@
       "status": "imported"
     },
     {
+      "id": "Melonbooks",
+      "name": "Melonbooks",
+      "path": "services/Melonbooks.list",
+      "status": "imported"
+    },
+    {
       "id": "Molotov",
       "name": "Molotov",
       "path": "services/Molotov.list",

@@ -74,6 +74,7 @@
 | `LineTV` | LineTV.TW | imported | [services/LineTV.list](../services/LineTV.list) | 2 |
 | `LineToday` | Line Today | imported | [services/LineToday.list](../services/LineToday.list) | 1 |
 | `Melon` | Melon | imported | [services/Melon.list](../services/Melon.list) | 1 |
+| `Melonbooks` | Melonbooks | imported | [services/Melonbooks.list](../services/Melonbooks.list) | 1 |
 | `Molotov` | Molotov | imported | [services/Molotov.list](../services/Molotov.list) | 1 |
 | `Mora` | Mora | imported | [services/Mora.list](../services/Mora.list) | 1 |
 | `MusicJP` | music.jp | imported | [services/MusicJP.list](../services/MusicJP.list) | 2 |
